@@ -179,7 +179,7 @@ function hoja(k){const p=S.p,[t,id]=k.split(':'),C=(a,i,n,s)=>G(a.map(v=>tile(v,
 num=(i,l,v=previo(i))=>`<label class="k">${l}<input id="${i}" type="number" inputmode="decimal" value="${v}"></label>`,
 tienda={'Báscula de cocina':[1889,'eBay, modelo grande','Imprescindibles'],'Cinta métrica':[0,'','Imprescindibles'],'Termo con medidas':[0,'','Imprescindibles'],'Recipientes herméticos':[0,'','Imprescindibles'],'Mat o esterilla':[2445,'eBay, Sunny Health','Imprescindibles'],'Bandas de resistencia':[450,'eBay','Mejoras'],'Mancuernas o botellas':[0,'','Mejoras'],'Cuerda de saltar':[0,'','Mejoras'],'Foam roller':[0,'','Mejoras'],'Tenis de entrenamiento':[0,'','Ropa'],'Leggings o short de tiro alto':[0,'','Ropa'],'Top deportivo':[0,'','Ropa'],'Camiseta transpirable':[0,'','Ropa'],'Calcetines acolchados':[0,'','Ropa']};
 if(t=='e')return[ex(id).nombre,ejer(ex(id))];
-if(t=='r'){const r=rc(id),f=!r.mio&&plato(r.tipo)?.id==r.id?fx():1;return[r.nombre,fila(r.ingredientes.map(i=>K(`<b>${x(i[0])}</b><br><small>${show(i[1]*f,'g')}${pz(i[0],i[1]*f)}${SUB[i[0]]?'<br>Cambio: '+(i[0]=='Huevo'&&r.ingredientes.some(q=>/Yuca|Plátano|Yautía/.test(q[0]))?'queso blanco o pollo guisado':SUB[i[0]]):''}</small>`)).join(''))+K(`${x(r.preparacion)}<br><small>Aprox. ${Math.round(r.kcal*f)} kcal. Su proteína (${Math.round(r.proteina*f)} g) ayuda a saciarte.</small>`)+b('Me lo comí','comi',r.id)]}
+if(t=='r'){const r=rc(id),f=!r.mio&&plato(r.tipo)?.id==r.id?fx():1;return[r.nombre,fila(r.ingredientes.map(i=>K(`${dib(i[0],i[1]*f)}<b>${x(i[0])}</b><br><small>${show(i[1]*f,'g')}${pz(i[0],i[1]*f)}${SUB[i[0]]?'<br>Cambio: '+(i[0]=='Huevo'&&r.ingredientes.some(q=>/Yuca|Plátano|Yautía/.test(q[0]))?'queso blanco o pollo guisado':SUB[i[0]]):''}</small>`)).join(''))+K(`${x(r.preparacion)}<br><small>Aprox. ${Math.round(r.kcal*f)} kcal. Su proteína (${Math.round(r.proteina*f)} g) ayuda a saciarte.</small>`)+b('Me lo comí','comi',r.id)]}
 if(t=='i'){const[v,f]=tienda[id];return[id,K(v?`<b>RD$${v}</b><br><small>Referencia de ${f}; puede cambiar y sumar envío.${S.presu?v<=S.presu?' Cabe en tu presupuesto.':' Supera tu presupuesto.':''}</small>`:'<small>Sin precio verificado.</small>')+`<a href="https://www.google.com/search?q=${encodeURIComponent(id+' precio República Dominicana')}" target="_blank" rel="noopener">Buscar en tiendas</a><br>`+b((S.lista||[]).includes(id)?'Quitar de mi lista':'Añadir a mi lista','lista',id)+b(S.tengo.includes(id)?'Ya lo tengo ✓':'Marcar que lo tengo','tengo',id)]}
 if(meals.includes(k)){const r=plato(k);if(!r)return[k,'<p>No hay platos compatibles.</p>'+b('Recuperar descartados','reset')];return[k,hoja('r:'+r.id)[1]+b('Otro plato','nocomo',r.id)]}
 if(k=='Modo')return[k,fila(chips(Object.keys(MODOS),'modo','',v=>S.modos.includes(v)))+'<p><small>Cambia los platos sugeridos. Si una comida no tiene opción en ese modo, se muestra otra compatible con tus alergias.</small></p>'];
@@ -401,8 +401,8 @@ const vol=()=>S.vaso||250;
 const hoja4=hoja;hoja=k=>{
 if(k.startsWith('P:'))return[k.slice(2),K(secs()[k.slice(2)]||'')];
 if(k=='Plan'){const P=plan();return['Mi plan',K(`<h3>${P.t}</h3>`)+P.l.map(q=>K(x(q))).join('')+G(tile(hoyR(),'Entrenar','Entreno de hoy',hoyR()))]}
-if(k=='Ed:Recetas')return['Mis platos',b('Nuevo plato','editar','nuevo')+G(S.db.recetas.map(o=>`<button class="t" data-a="editar" data-v="${o.id}">${ic('Comer')}<b>${x(o.nombre)}</b><small>${o.cat||o.tipo}, ${o.kcal} kcal</small></button>`).join(''))];
-if(k.startsWith('Cambiar:')){const t=k.slice(8);return['Cambiar '+t.toLowerCase(),G(S.db.recetas.filter(o=>o.tipo==t&&okR(o)).map(o=>`<button class="t" data-a="fija" data-v="${t}|${o.id}">${ic('Comer')}<b>${x(o.nombre)}</b><small>${plato(t)?.id==o.id?'Elegido ✓':o.kcal+' kcal'}</small></button>`).join(''))]}
+if(k=='Ed:Recetas')return['Mis platos',b('Nuevo plato','editar','nuevo')+G(S.db.recetas.map(o=>`<button class="t" data-a="editar" data-v="${o.id}">${platoDib(o)}<b>${x(o.nombre)}</b><small>${o.cat||o.tipo}, ${o.kcal} kcal</small></button>`).join(''))];
+if(k.startsWith('Cambiar:')){const t=k.slice(8);return['Cambiar '+t.toLowerCase(),G(S.db.recetas.filter(o=>o.tipo==t&&okR(o)).map(o=>`<button class="t" data-a="fija" data-v="${t}|${o.id}">${platoDib(o)}<b>${x(o.nombre)}</b><small>${plato(t)?.id==o.id?'Elegido ✓':o.kcal+' kcal'}</small></button>`).join(''))]}
 if(k=='Vaso')return['Medir mi vaso',K(`<p>Mide por dentro, en centímetros. Es una aproximación.</p><label>Ancho de la boca (cm)<input id="va" type="number" inputmode="decimal"></label><label>Alto del agua (cm)<input id="vh" type="number" inputmode="decimal"></label>${b('Calcular y guardar','vaso')}`)+K(`Tu vaso: <b>${vol()} ml</b>`)];
 const h=hoja4(k);
 if(k=='Agua')h[1]+=G(b(`Mi vaso (${vol()} ml)`,'agua',vol())+b('Un sorbo (aprox. 20 ml)','agua',20)+b('Medir mi vaso','abrir','Vaso'));
@@ -439,5 +439,36 @@ if(k=='Rutinas'||k=='Por zona')return[k,G((k=='Rutinas'?Object.keys(PLAN):ZONAS)
 if(k=='Picar')return['Postres, frutas y nueces','<p><small>Calorías aproximadas. Toca para anotar.</small></p>'+G(Object.entries(EXTRA).map(([n,c])=>`<button class="t" data-a="extra" data-v="${n}">${ic('Comer')}<b>${n}</b><small>${c} kcal</small></button>`).join(''))];
 const h=hoja6(k);if(k=='Anotar')h[1]=b('Postres, frutas y nueces','abrir','Picar')+h[1];return h};
 Object.assign(A,{extra:v=>{if(!confirm(`¿Anotar ${v} (${EXTRA[v]} kcal)?`))return;S.comidas.push({d:day(),n:v,k:EXTRA[v]});alertar(`${v} anotado ✓`)}});
+
+const P=(d,c,e='')=>`<path d="${d}" fill="${c}"/>${e}`;
+const F_={huevo:c=>P('M20 4C11 4 7 18 7 25a13 12 0 0026 0C33 18 29 4 20 4z','#f7ecd9','<circle cx="20" cy="25" r="6" fill="#f5b62e"/>'),
+curva:c=>P('M7 8q2 24 28 20q-3 9-14 8Q5 33 4 10z',c),
+redondo:c=>`<circle cx="20" cy="23" r="14" fill="${c}"/><path d="M20 10q0-7 7-7q0 7-7 7" fill="#4f9a54"/>`,
+hoja:c=>P('M6 34Q4 8 35 5Q36 34 6 34z',c,'<path d="M8 32L28 12" stroke="#fff8" stroke-width="2"/>'),
+bol:c=>P('M8 21q2-13 12-13t12 13z',c)+P('M4 20h32q-2 16-16 16T4 20z','#9d86d6'),
+muslo:c=>P('M17 6c12-3 22 10 13 19q-5 5-12 2l-6 6q1 6-5 4q-6-1-3-6l8-7Q7 12 17 6z',c),
+pez:c=>P('M4 20q12-15 26 0l8-9v18l-8-9Q16 35 4 20z',c,'<circle cx="11" cy="18" r="2" fill="#223"/>'),
+pan:c=>P('M7 15q-4-10 13-10t13 10v19q0 2-2 2H9q-2 0-2-2z',c),
+disco:c=>`<circle cx="20" cy="20" r="16" fill="${c}"/><g fill="#0002"><circle cx="14" cy="15" r="2"/><circle cx="25" cy="22" r="3"/><circle cx="16" cy="27" r="1.5"/></g>`,
+aguacate:c=>P('M20 3c-7 0-7 9-11 16c-6 11 0 18 11 18s17-7 11-18c-4-7-4-16-11-16z','#5d8a3c')+P('M20 9c-4 0-5 7-8 13c-3 7 1 11 8 11s11-4 8-11c-3-6-4-13-8-13z','#d9e58f','<circle cx="20" cy="25" r="5" fill="#8a5a2e"/>'),
+vaso:c=>P('M9 6h22l-3 30H12z','#dfe8f5')+P('M10 14h20l-2 20H12z',c),
+queso:c=>P('M4 28L34 10l2 8v14H4z',c,'<g fill="#0002"><circle cx="15" cy="27" r="2.5"/><circle cx="28" cy="22" r="3"/></g>'),
+larga:c=>P('M32 6q6 6-6 18L7 37q-5-3 0-9L22 11q6-8 10-5z',c),
+gota:c=>P('M20 3s13 15 13 22a13 13 0 01-26 0C7 18 20 3 20 3z',c),
+cuadro:c=>`<rect x="6" y="6" width="28" height="28" rx="4" fill="${c}"/><path d="M20 7v26M7 20h26" stroke="#0004" stroke-width="2"/>`,
+uvas:c=>[[14,13],[26,13],[20,19],[13,23],[27,23],[20,29]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}"/>`).join('')};
+const MAPA=[['Huevo','huevo'],['Guineo','curva','#f4cf45'],['Plátano','curva','#7fa646'],['Aguacate','aguacate'],['Pollo','muslo','#c9853f'],['Atún','pez','#7b9bbd'],['Pan','pan','#d9a45f'],['Tortilla','disco','#e8c98a'],['Casabe','disco','#efe0b8'],['Queso','queso','#f6d365'],['Leche','vaso','#f4f1ea'],['Yogur','vaso','#f7f3f8'],['Aceite','gota','#d7b32c'],['Chocolate','cuadro','#6b4026'],['Cacao','bol','#6b4026'],['Zanahoria','larga','#ee8a34'],['Pepino','larga','#6aa35a'],['Yuca','larga','#c9a27a'],['Yautía','larga','#b9967e'],['Batata','larga','#c96f4a'],['Fresas','redondo','#dd4257'],['Tomate','redondo','#e2533f'],['Cebolla','redondo','#c9a0d0'],['Auyama','redondo','#f09a3e'],['Lechosa','redondo','#f59347'],['Manzana','redondo','#d9404a'],['Naranja','redondo','#f4942c'],['Mandarina','redondo','#f7a63a'],['Mango','redondo','#f2b33a'],['Pera','redondo','#b7cc55'],['Kiwi','redondo','#8a9a4a'],['Chinola','redondo','#d8b52e'],['Melón','redondo','#a9d08a'],['Piña','cuadro','#f3cc3f'],['Uvas','uvas','#8c5ab8'],['Espinaca','hoja','#3f8f55'],['Vegetales','hoja','#57a866'],['Ensalada','hoja','#76b85a'],['Arroz','bol','#f3efe4'],['Habichuelas','bol','#8e3b36'],['Lentejas','bol','#9a6b3f'],['Guandules','bol','#8a8f4e'],['Avena','bol','#d8bf8c'],['Maíz','bol','#f2c84b']];
+const svg=(n,w=34)=>{const m=MAPA.find(q=>n.toLowerCase().startsWith(q[0].toLowerCase()))||['','bol','#c9bfd8'];return`<svg viewBox="0 0 ${w>=34?40:40} 40" width="${w}" height="${w}" aria-hidden="true">${F_[m[1]](m[2])}</svg>`};
+function dib(n,g){const u=PZ[n]?.[0],q=u?Math.max(.5,Math.round(g/u*2)/2):1,e=Math.min(8,Math.floor(q));return`<div class="dib" title="${x(n)}">${svg(n).repeat(e)}${q%1&&q<8?`<span class="medio">${svg(n)}</span>`:''}${q>8?` ×${q}`:''}</div>`}
+const platoDib=o=>`<span class="dib">${o.ingredientes.slice(0,3).map(i=>svg(i[0],30)).join('')||ic('Comer')}</span>`;
+const FRUTAS={Guineo:[105,'unidad'],Manzana:[95,'unidad'],Naranja:[60,'unidad'],Mandarina:[45,'unidad'],Mango:[175,'unidad'],Pera:[100,'unidad'],Kiwi:[42,'unidad'],Chinola:[17,'unidad'],Fresas:[4,'unidad'],Uvas:[35,'racimito de 10'],Piña:[80,'taza'],Lechosa:[55,'taza'],Melón:[55,'taza']},TAM={'Pequeño':.75,Mediano:1,Grande:1.3};
+const calF=n=>Math.round(FRUTAS[n][0]*(S.fq||1)*TAM[S.ft||'Mediano']);
+const hoja7=hoja;hoja=k=>{
+if(k=='Frutas')return['Frutas',G(Object.keys(FRUTAS).map(n=>`<button class="t" data-a="abrir" data-v="Fruta:${n}">${svg(n,48)}<b>${n}</b><small>${FRUTAS[n][0]} kcal por ${FRUTAS[n][1]}</small></button>`).join(''))];
+if(k.startsWith('Fruta:')){const n=k.slice(6),q=S.fq||1;return[n,K(`<div class="dib">${svg(n,52).repeat(Math.min(q,12))}</div><h3>${q} × ${FRUTAS[n][1]}: unas ${calF(n)} kcal</h3>${b('Menos','fq',-1)}${b('Más','fq',1)}<p>Tamaño</p>${Object.keys(TAM).map(t=>b(t,'ft',t,(S.ft||'Mediano')==t)).join('')}`)+b('Anotar','fruta',n)]}
+const h=hoja7(k);if(k=='Anotar'||k=='Picar')h[1]=b('Frutas por unidad','abrir','Frutas')+h[1];return h};
+const co7=V.Comer;V.Comer=()=>co7().replace(/<\/div>$/,tile('Frutas','Comer','Frutas','Por unidad')+'</div>');
+Object.assign(A,{fq:v=>S.fq=Math.max(1,Math.min(30,(S.fq||1)+ +v)),ft:v=>S.ft=v,fruta:n=>{const k=calF(n);S.comidas.push({d:day(),n:`${n} × ${S.fq||1}`,k});S.fq=1;alertar(`Anotado: ${k} kcal ✓`)}});
+document.head.insertAdjacentHTML('beforeend','<style>.dib{display:flex;flex-wrap:wrap;gap:2px;align-items:center}.t .dib svg,.dib svg{flex:none}.medio{display:inline-block;width:17px;overflow:hidden}.t .medio{width:17px}</style>');
 draw();
 </script></body></html>
